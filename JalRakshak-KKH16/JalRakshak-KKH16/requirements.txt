@@ -1,0 +1,52 @@
+# JalRakshak - Requirements (components and software)
+# Kanniyakumari Hackathon, KKH-16: No-Overflow Overhead Tank
+# Note: this is a hardware + Arduino project, so there is nothing to "pip install".
+# Approximate prices are in Rs and should be checked against local rates.
+
+## TWO ESP32 NODES (they talk to each other, like "Tanky" and "Welly" in the video)
+# Node 1 - TANK NODE (at the overhead tank)
+ESP32 development board (Wi-Fi)                      x1   # Rs 400-500, reads tank floats, dashboard, alerts
+Float switch - tank FULL                             x1
+Float switch - tank LOW                              x1
+Buzzer (optional)                                    x1
+5V power supply (1A)                                 x1
+Weatherproof enclosure + cable glands                x1
+
+# Node 2 - SOURCE NODE (at the well / sump, next to the motor)
+ESP32 development board (Wi-Fi)                      x1   # Rs 400-500, checks source level, switches the motor
+Float switch - source (sump/well) level              x1
+Relay module (5V, 1 channel)                         x1   # drives the motor's existing starter
+Contactor / motor starter (existing, rated for motor) x1  # use the pump's existing starter
+5V power supply (1A)                                 x1
+Weatherproof enclosure + cable glands                x1
+
+# Common
+Float switches total                                 x3   # Rs 450-600 for all 3
+Wires, terminals, fuse/MCB                           -
+Manual override switch (panel, at the motor)         x1
+
+# Approx. total for both nodes: Rs 2,300-3,300 per tank
+
+## FOR BENCH TESTING (before real pump)
+Bucket / small container, small 12V pump or LED      -
+Breadboard and jumper wires                          -
+
+## SOFTWARE AND TOOLS
+Arduino IDE 2.x
+ESP32 board package (Espressif "esp32" in Boards Manager)
+Phone or laptop browser (for the dashboard)
+ntfy app (free, for phone alerts)  https://ntfy.sh
+Wokwi or Tinkercad (optional, for simulation)
+Git and a GitHub account (optional, for the repo)
+
+## ARDUINO LIBRARIES (all included with the ESP32 core, no extra install)
+WiFi
+WebServer
+HTTPClient
+WiFiClientSecure
+esp_now (ESP32 core, for node-to-node link; or use the same Wi-Fi network)
+
+## SAFETY
+# Drive the motor only through its existing starter/contactor, never directly from the relay module.
+# Mains and motor wiring must be done by a qualified electrician.
+# If the link between the two nodes is lost, the source node should stop the motor after a short timeout.
